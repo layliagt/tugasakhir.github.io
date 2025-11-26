@@ -1,0 +1,2155 @@
+/* 1. Reset Dasar dan Font */
+:root {
+    --dark-bg: #291216; /* Warna latar belakang gelap */
+    --pink-primary: #ec7c9a; /* Warna pink utama untuk teks dan highlight */
+    --button-bg: #ac4d6d; /* Warna pink gelap untuk tombol */
+    --text-white: #ffffff; /* Warna teks putih */
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* 2. Navbar (Header) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5rem; /* Padding horizontal dan vertikal */
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* --- Modifikasi CSS untuk Navbar --- */
+
+.navbar-container {
+    /* (Pastikan properti dasar ini sudah ada) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 50px;
+    background-color: transparent; /* Akan diubah solid oleh JS */
+
+    /* Tambahkan Transisi untuk Animasi Sembunyi/Muncul */
+    transition: top 0.4s ease-in-out, background-color 0.4s ease; 
+}
+
+/* Class baru untuk menyembunyikan navbar ke atas */
+.navbar-container.hidden {
+    top: -100px; /* Angka harus lebih besar dari tinggi navbar Anda */
+}
+
+/* Class .scrolled tetap digunakan untuk mengubah background */
+.navbar-container.scrolled {
+    background-color: #4A2B35; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    /* Penting: Ketika scrolled, kita ingin menghilangkan bayangan jika navbar sedang hidden */
+}
+
+.nav-links a {
+    display: inline-block; /* Membuat tautan horizontal */
+    margin-left: 30px; /* Memberi jarak antar tautan */
+    text-decoration: none;
+    color: #F5E9EC; /* Sesuaikan warna teks */
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo .icon {
+    margin-right: 0.5rem;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-primary);
+}
+
+.cta-button {
+    background-color: var(--button-bg);
+    color: var(--text-white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #8f3e58;
+}
+
+/* 3. Hero Section (Konten Utama) */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Mengambil seluruh tinggi viewport */
+    text-align: center;
+    padding-top: 5rem; /* Untuk mengimbangi navbar fixed */
+}
+
+.hero-content {
+    max-width: 600px;
+    margin: auto;
+}
+
+.hero-title-pink {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    line-height: 0.9; /* Mengurangi jarak antar baris */
+}
+
+.hero-title-white {
+    font-size: 7rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1;
+    margin-bottom: 2rem;
+}
+
+.hero-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.collection-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--button-bg);
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px; /* Membuat tombol terlihat oval */
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.collection-button:hover {
+    background-color: #8f3e58;
+}
+
+.arrow-icon {
+    background-color: var(--text-white);
+    color: var(--button-bg);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 1rem;
+    font-size: 1.2rem;
+}
+
+/* 4. Bagian CTA (Call to Action) Baru */
+.cta-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8rem 5rem; /* Padding lebih besar dari hero section */
+    background-image: url('https://i.ibb.co/k07m3yL/background-flower.jpg'); /* Ganti dengan path gambar latar belakang Anda */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden; /* Untuk memastikan gambar tidak keluar */
+}
+
+/* Overlay gelap pada background image */
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(41, 18, 22, 0.7); /* Warna dark-bg dengan transparansi */
+    z-index: 1;
+}
+
+.cta-text-content, .cta-image-wrapper {
+    position: relative; /* Penting agar berada di atas overlay */
+    z-index: 2;
+}
+
+.cta-text-content {
+    flex: 1;
+    max-width: 50%;
+    text-align: left;
+    margin-right: 3rem;
+}
+
+.cta-title-pink {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    line-height: 1;
+}
+
+.cta-title-white {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+.cta-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    max-width: 450px;
+}
+
+.cta-gift-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--button-bg);
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.cta-gift-button:hover {
+    background-color: #8f3e58;
+}
+
+/* Gambar Placeholder atau Gambar Asli */
+.cta-image-wrapper {
+    flex: 0 0 400px; /* Lebar tetap untuk gambar */
+    height: 400px; /* Tinggi tetap untuk gambar */
+    background-color: #eee; /* Warna latar belakang placeholder */
+    border-radius: 20px; /* Sudut melengkung */
+    overflow: hidden; /* Memastikan gambar di dalamnya tidak keluar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.flower-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #f7f0e3; /* Warna krem untuk placeholder */
+    background-image: url('https://i.ibb.co/FmP6f9x/flower-cta.png'); /* Ganti dengan path gambar bunga Anda */
+    background-size: cover; /* Pastikan gambar mengisi kotak */
+    background-position: center;
+}
+
+/* Media Queries untuk Responsif (opsional tapi direkomendasikan) */
+@media (max-width: 1200px) {
+    .cta-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 5rem 2rem;
+    }
+
+    .cta-text-content {
+        max-width: 100%;
+        margin-right: 0;
+        margin-bottom: 3rem;
+    }
+
+    .cta-image-wrapper {
+        flex: none;
+        width: 80%;
+        max-width: 400px;
+        height: 350px;
+    }
+
+    .cta-title-pink {
+        font-size: 2.8rem;
+    }
+
+    .cta-title-white {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cta-title-pink {
+        font-size: 2.2rem;
+    }
+
+    .cta-title-white {
+        font-size: 3.2rem;
+    }
+}
+
+/* 5. Bagian Why Us (Mengapa Kami?) */
+.why-us-section {
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg); /* Menggunakan warna latar belakang yang sama */
+    text-align: center;
+}
+
+.why-us-header {
+    margin-bottom: 4rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.why-us-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1rem;
+}
+
+.why-us-tagline {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.why-us-cards {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--pink-primary);
+    color: var(--dark-bg);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* Efek untuk membuat sudutnya lebih membulat dan "squishy" */
+    transform: skew(-1deg, 0deg) rotate(0.5deg); /* Sedikit rotasi/skew untuk gaya unik */
+}
+
+.card:nth-child(2) {
+    /* Mengimbangi rotasi untuk card tengah agar tidak berbenturan */
+    transform: skew(1deg, 0deg) rotate(-0.5deg);
+}
+
+.card:hover {
+    transform: scale(1.05) rotate(0deg); /* Efek hover sederhana */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark-bg);
+}
+
+.card p {
+    font-size: 1rem;
+    color: rgba(41, 18, 22, 0.9); /* Teks gelap di latar belakang pink */
+}
+
+/* Gaya untuk Kotak Ikon */
+.icon-box {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Kita tidak memberikan latar belakang di sini, hanya SVG */
+}
+
+.icon-box .icon {
+    width: 100%;
+    height: 100%;
+    stroke: var(--dark-bg); /* Warna gelap untuk garis ikon */
+    stroke-width: 1.5;
+}
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1200px) {
+    .why-us-cards {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        max-width: 45%;
+        margin-bottom: 1.5rem;
+        transform: none; /* Hilangkan efek skew di layar kecil */
+    }
+}
+
+@media (max-width: 768px) {
+    .why-us-section {
+        padding: 5rem 2rem;
+    }
+    
+    .why-us-title {
+        font-size: 3rem;
+    }
+
+    .card {
+        max-width: 100%;
+        transform: none;
+    }
+}
+
+/* 6. Bagian Angka Bicara (Stats) */
+.stats-section {
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    text-align: center;
+}
+
+.stats-header {
+    margin-bottom: 4rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stats-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1rem;
+}
+
+.stats-tagline {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.stats-grid {
+    display: grid;
+    /* Membuat 3 kolom dengan lebar yang sama */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background-color: var(--pink-primary);
+    color: var(--dark-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: left;
+    /* Memberikan efek yang sama seperti kartu Why Us */
+    transform: skew(0.5deg, -0.5deg) rotate(-0.2deg); 
+    transition: transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card:nth-child(even) {
+     /* Sedikit variasi visual untuk kolom genap */
+    transform: skew(-0.5deg, 0.5deg) rotate(0.2deg);
+}
+
+.stat-card:hover {
+    transform: scale(1.02) rotate(0deg) skew(0deg);
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--dark-bg);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-bg);
+    margin-bottom: 1rem;
+}
+
+.stat-description {
+    font-size: 0.95rem;
+    color: rgba(41, 18, 22, 0.9);
+}
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1000px) {
+    .stats-grid {
+        /* Mengubah menjadi 2 kolom di layar menengah */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-section {
+        padding: 5rem 2rem;
+    }
+
+    .stats-title {
+        font-size: 3rem;
+    }
+    
+    .stats-grid {
+        /* Mengubah menjadi 1 kolom di layar kecil */
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card, .stat-card:nth-child(even) {
+        transform: none; /* Hilangkan efek skew di layar kecil */
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+    }
+}
+
+/* 7. Bagian Cerita Kami (About Section) */
+.about-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    overflow: hidden;
+}
+
+.about-content {
+    flex: 1;
+    max-width: 50%;
+    text-align: left;
+    margin-right: 5rem;
+}
+
+.tagline-pink {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--pink-primary);
+    margin-bottom: 1rem;
+}
+
+.about-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+}
+
+.read-more-button {
+    /* Menggunakan kembali styling collection-button */
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+}
+
+.about-image-wrapper {
+    flex: 0 0 500px;
+    height: 500px;
+    background-color: var(--text-white);
+    border-radius: 30px;
+    padding: 10px; /* Padding untuk ilusi tepi putih di dalam */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.flower-art-placeholder {
+    width: 100%;
+    height: 100%;
+    /* Ganti URL ini dengan gambar bunga tunggal Anda */
+    background-image: url('https://i.ibb.co/6P2N58z/flower-art.jpg'); 
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+/* 8. Bagian Testimoni Pelanggan */
+.testimonials-section {
+    padding: 8rem 0;
+    background-color: var(--dark-bg);
+    position: relative;
+}
+
+.testimonial-slider-wrapper {
+    display: flex;
+    overflow-x: auto; /* Memungkinkan geser (scroll) horizontal */
+    padding: 0 5rem;
+    gap: 2rem;
+    /* Menyembunyikan scrollbar bawaan untuk tampilan yang lebih bersih */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.testimonial-slider-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonial-card {
+    flex: 0 0 300px; /* Lebar kartu tetap */
+    background-color: #2e181c; /* Warna latar belakang kartu yang lebih gelap */
+    padding: 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--pink-primary); /* Garis tepi pink */
+    transition: all 0.3s;
+}
+
+.client-photo-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 3px solid var(--pink-primary);
+}
+
+.client-photo {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Placeholder Foto Klien (Ganti dengan gambar Anda) */
+.client-photo-1 { background-image: url('https://i.ibb.co/Jz5T1Xy/siti.jpg'); }
+.client-photo-2 { background-image: url('https://i.ibb.co/Xz9gL0H/budi.jpg'); }
+.client-photo-3 { background-image: url('https://i.ibb.co/3120QWf/dewi.jpg'); }
+.client-photo-4 { background-image: url('https://i.ibb.co/D81b95q/agus.jpg'); }
+
+.review-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    min-height: 100px; /* Memberikan tinggi minimum agar kartu sama */
+}
+
+.client-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    margin-bottom: 0.2rem;
+}
+
+.client-role {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Kontrol Slider (Panah) */
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 3rem;
+    pointer-events: none; /* Penting agar tidak menghalangi klik pada kartu */
+}
+
+.slider-arrow {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    pointer-events: auto; /* Mengaktifkan klik pada tombol panah */
+    transition: background-color 0.3s;
+}
+
+.slider-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1000px) {
+    .about-section {
+        flex-direction: column-reverse;
+        padding: 5rem 2rem;
+    }
+
+    .about-content {
+        max-width: 100%;
+        margin-right: 0;
+        text-align: center;
+        margin-top: 3rem;
+    }
+    
+    .about-title {
+        font-size: 3rem;
+    }
+
+    .about-image-wrapper {
+        flex: none;
+        width: 80%;
+        max-width: 400px;
+        height: 400px;
+    }
+
+    .testimonials-section {
+        padding: 5rem 0;
+    }
+
+    .testimonial-slider-wrapper {
+        padding: 0 2rem;
+    }
+    
+    .slider-controls {
+        display: none; /* Sembunyikan panah dan andalkan geser (scroll) */
+    }
+}
+
+/* --- Testimonials Section --- */
+.testimonials-section {
+    background-color: #311A24; /* Warna latar belakang marun gelap */
+    padding: 80px 0; /* Padding vertikal */
+    text-align: center;
+    position: relative; /* Penting untuk posisi panah */
+    overflow: hidden; /* Sembunyikan card yang di luar view */
+}
+
+.testimonial-slider-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: hidden; /* Sembunyikan scrollbar bawaan browser */
+    position: relative;
+    padding: 20px 0; /* Memberi ruang agar panah tidak terlalu mepet */
+}
+
+.testimonial-cards-container {
+    display: flex; /* Membuat card berbaris horizontal */
+    scroll-behavior: smooth; /* Animasi scroll yang halus */
+    -webkit-overflow-scrolling: touch; /* Meningkatkan performa scroll di iOS */
+    overflow-x: auto; /* Memungkinkan scroll horizontal secara manual */
+    list-style: none; /* Menghilangkan bullet point jika ada */
+    padding: 0 20px; /* Padding di kiri kanan agar card tidak mepet tepi */
+    margin: 0; /* Menghilangkan margin default */
+}
+
+.testimonial-card {
+    flex: 0 0 auto; /* Penting! Mencegah card membesar/mengecil */
+    width: 300px; /* Lebar setiap card */
+    background-color: #4A2B35; /* Warna background card */
+    border-radius: 15px;
+    padding: 30px 25px;
+    margin: 0 15px; /* Jarak antar card */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    color: #F5E9EC; /* Warna teks umum */
+    min-height: 280px; /* Tinggi minimal agar card terlihat seragam */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Menjaga konten terdistribusi */
+}
+
+@media (max-width: 768px) {
+    .testimonial-cards-container {
+        padding: 0 20px; /* Padding yang lebih kecil di HP */
+    }
+    .testimonial-card {
+        width: 80vw; /* 80% dari lebar viewport, ini menciptakan efek "setengah card" */
+        margin: 0 10px; /* Jarak antar card */
+        /* ... (gaya lain) ... */
+    }
+    /* Geser panah kontrol ke dalam area card agar tidak terlalu jauh */
+    .slider-controls {
+        padding: 0 5px; 
+    }
+}
+
+.client-photo-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #FFB3C1; /* Warna pink untuk placeholder foto */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Memastikan gambar di dalamnya tidak keluar */
+}
+
+/* Jika Anda ingin placeholder foto dengan warna berbeda */
+.client-photo-1, .client-photo-2, .client-photo-3, .client-photo-4 {
+    width: 100%;
+    height: 100%;
+    background-color: #FFB3C1; /* Pink */
+    /* Untuk gambar nyata, Anda bisa pakai background-image */
+    /* background-image: url('path/to/image.jpg'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+}
+
+
+.review-text {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #E0D3D9; /* Teks ulasan sedikit pudar */
+}
+
+.client-name {
+    font-size: 1.2em;
+    color: #FFB3C1; /* Pink terang */
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.client-role {
+    font-size: 0.9em;
+    color: #AD3461; /* Pink gelap */
+    margin-bottom: 0;
+}
+
+/* --- Slider Controls (Panah) --- */
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    transform: translateY(-50%);
+    pointer-events: none; /* Agar klik bisa tembus ke content */
+}
+
+.slider-arrow {
+    background-color: rgba(255, 255, 255, 0.2); /* Sedikit transparan */
+    border: none;
+    color: #FFB3C1;
+    font-size: 2.5em;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    pointer-events: auto; /* Mengaktifkan klik pada panah */
+    z-index: 10;
+    line-height: 0.7; /* Memposisikan teks panah di tengah */
+}
+
+.slider-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+}
+
+/* --- Responsif --- */
+@media (max-width: 768px) {
+    .testimonial-cards-container {
+        padding: 0 10px; /* Kurangi padding di HP */
+    }
+    .testimonial-card {
+        width: 85%; /* Card lebih lebar di HP */
+        margin: 0 10px;
+        min-height: 250px;
+    }
+    .slider-arrow {
+        font-size: 2em;
+        padding: 8px 12px;
+    }
+}
+
+/* 9. Bagian Banner Separator (Bunga Segar Keindahan Alam) */
+.separator-banner {
+    padding: 6rem 5rem;
+    background-color: var(--dark-bg);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Teks Berulang (Marquee Style) */
+.marquee {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%; /* Dua kali lebar untuk efek berkelanjutan */
+    font-size: 4rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0.1;
+    color: var(--pink-primary);
+    /* Diperlukan animasi CSS untuk gerakan nyata */
+}
+
+.banner-content {
+    max-width: 600px;
+    margin: auto;
+}
+
+.banner-title-white {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1;
+}
+
+.banner-title-dark {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+.banner-line {
+    width: 200px;
+    height: 3px;
+    background-color: var(--pink-primary);
+    border: none;
+    margin: 0 auto 2rem;
+}
+
+.banner-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+}
+
+/* 10. Bagian Banner Kanan (Keindahan Alam) */
+.nature-banner-right {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    overflow: hidden;
+}
+
+.nature-content-card {
+    flex: 0 0 450px; 
+    background-color: #381a1d; /* Warna latar belakang kartu yang lebih gelap */
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid var(--pink-primary);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin-right: 5rem;
+}
+
+.nature-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    margin-bottom: 1.5rem;
+}
+
+.nature-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+}
+
+.nature-image-wrapper {
+    flex: 1;
+    height: 500px;
+    background-color: var(--text-white);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.basket-flower-placeholder {
+    width: 100%;
+    height: 100%;
+    /* Ganti URL ini dengan gambar keranjang bunga Anda */
+    background-image: url('https://i.ibb.co/3R4k56p/basket-flower.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+}
+
+/* 11. Bagian FAQ (Tanya Jawab) */
+.faq-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    max-width: 1400px;
+    margin: auto;
+}
+
+.faq-image-wrapper {
+    flex: 0 0 350px;
+    height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-right: 4rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    background-color: var(--text-white);
+}
+
+.faq-flower-placeholder {
+    width: 100%;
+    height: 100%;
+    /* Ganti URL ini dengan gambar buket FAQ Anda */
+    background-image: url('https://i.ibb.co/L5B7P4S/faq-flower.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.faq-list-container {
+    flex: 1;
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem 0;
+}
+
+.faq-item:first-child {
+    padding-top: 0;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-question h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.faq-toggle {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--pink-primary);
+    transition: transform 0.3s;
+}
+
+.faq-item.active .faq-toggle {
+    color: var(--text-white);
+    transform: rotate(45deg); /* Mengubah '+' menjadi 'x' saat aktif */
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-answer.active {
+    max-height: 200px; /* Nilai besar agar konten terlihat, disesuaikan dengan konten */
+    transition: max-height 0.5s ease-in;
+}
+
+.faq-answer p {
+    padding-top: 1rem;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1000px) {
+    .nature-banner-right {
+        flex-direction: column;
+        padding: 5rem 2rem;
+    }
+
+    .nature-content-card {
+        margin-right: 0;
+        margin-bottom: 3rem;
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .nature-image-wrapper {
+        flex: none;
+        width: 100%;
+        height: 350px;
+    }
+
+    .faq-section {
+        flex-direction: column;
+        padding: 5rem 2rem;
+    }
+
+    .faq-image-wrapper {
+        flex: none;
+        width: 100%;
+        margin-bottom: 2rem;
+        height: 300px;
+    }
+}
+
+/* 12. Bagian Kisah Bunga (Blog Section) */
+.blog-section {
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    text-align: center;
+}
+
+.blog-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 4rem;
+}
+
+.blog-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-card {
+    flex: 1;
+    max-width: 350px;
+    background-color: var(--pink-primary);
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+}
+
+.blog-date {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(41, 18, 22, 0.7); /* Warna teks gelap */
+    margin-bottom: 1rem;
+}
+
+.blog-image-wrapper {
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 200px;
+}
+
+.blog-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Placeholder Gambar Blog (Ganti dengan URL/path Anda) */
+.blog-image-1 { background-image: url('https://i.ibb.co/L8d1R0S/mawar-merah.jpg'); }
+.blog-image-2 { background-image: url('https://i.ibb.co/3W8zJqP/lily-putih.jpg'); }
+.blog-image-3 { background-image: url('https://i.ibb.co/p3N4g0n/bunga-matahari.jpg'); }
+
+.card-flower-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-bg);
+    margin-bottom: 0.5rem;
+}
+
+.card-flower-desc {
+    font-size: 0.95rem;
+    color: rgba(41, 18, 22, 0.9);
+    margin-bottom: 2rem;
+}
+
+.read-more-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.read-more-btn:hover {
+    background-color: #4a2128;
+}
+
+/* 13. Bagian Mengapa Kami? (Versi Tab) */
+.why-us-tab-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    max-width: 1400px;
+    margin: auto;
+}
+
+.why-us-tab-left {
+    flex: 0 0 350px;
+    margin-right: 4rem;
+}
+
+.why-us-tab-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 2rem;
+}
+
+.tabs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tab-item {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-item.active {
+    background-color: var(--pink-primary);
+    border-color: var(--pink-primary);
+    color: var(--dark-bg);
+}
+
+.tab-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.why-us-tab-right {
+    flex: 1;
+}
+
+/* Hanya tampilkan konten yang aktif */
+.tab-content {
+    display: none;
+    background-color: #381a1d; 
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-image-wrapper {
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 350px;
+}
+
+.tab-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Placeholder Gambar Tab Kreativitas (Ganti dengan URL/path Anda) */
+.tab-image-kreativitas { 
+    background-image: url('https://i.ibb.co/Qd5P61J/tab-kreativitas.jpg'); 
+}
+
+.tab-content-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    margin-bottom: 0.5rem;
+}
+
+.tab-content-desc {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1000px) {
+    .blog-section {
+        padding: 5rem 2rem;
+    }
+
+    .blog-cards-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .blog-card {
+        max-width: 100%;
+    }
+
+    .why-us-tab-section {
+        flex-direction: column;
+        padding: 5rem 2rem;
+    }
+
+    .why-us-tab-left {
+        flex: none;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 2rem;
+    }
+    
+    .why-us-tab-title {
+        font-size: 3rem;
+    }
+
+    .tab-content {
+        padding: 2rem;
+    }
+    
+    .tab-image-wrapper {
+        height: 250px;
+    }
+}
+
+/* 14. Bagian Produk Unggulan */
+.featured-products-section {
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    text-align: center;
+}
+
+.section-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 4rem;
+    text-align: left;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.product-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    flex: 1;
+    max-width: 380px;
+    text-align: left;
+    background-color: var(--dark-bg);
+}
+
+.product-image-wrapper {
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 350px;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+/* Placeholder Gambar Produk (Ganti dengan URL/path Anda) */
+.product-image-1 { background-image: url('https://i.ibb.co/b3j6Yd7/product-1.jpg'); }
+.product-image-2 { background-image: url('https://i.ibb.co/N2z0G8b/product-2.jpg'); }
+.product-image-3 { background-image: url('https://i.ibb.co/30Z3r7c/product-3.jpg'); }
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--pink-primary);
+    margin-bottom: 0.5rem;
+}
+
+.product-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1rem;
+}
+
+.product-details {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+}
+
+.product-details li {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    position: relative;
+    padding-left: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.product-details li::before {
+    content: '•';
+    color: var(--pink-primary);
+    position: absolute;
+    left: 0;
+}
+
+.buy-button {
+    background-color: var(--pink-primary);
+    color: var(--dark-bg);
+    border: none;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.buy-button:hover {
+    background-color: #a44964;
+}
+
+/* 15. Bagian Galeri/Banner (Bunga Segar Warna-warni Kehidupan) */
+.gallery-banner-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+}
+
+.gallery-text-content {
+    flex: 0 0 450px;
+    margin-right: 4rem;
+}
+
+.gallery-title-pink {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    line-height: 1;
+}
+
+.gallery-title-white {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.gallery-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 650px;
+}
+
+.gallery-item {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.item-main {
+    grid-row: 1 / span 2; /* Mencakup dua baris */
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Placeholder Gambar Galeri (Ganti dengan URL/path Anda) */
+.gallery-image-main { background-image: url('https://i.ibb.co/S6JvK1c/gallery-main.jpg'); }
+.gallery-image-1 { background-image: url('https://i.ibb.co/hV4vP0q/gallery-1.jpg'); }
+.gallery-image-2 { background-image: url('https://i.ibb.co/p0J8zV6/gallery-2.jpg'); }
+.gallery-image-3 { background-image: url('https://i.ibb.co/Q8MvB7Z/gallery-3.jpg'); }
+
+
+/* 16. Bagian Banner CTA Tengah (Koleksi Rangkaian Spesial & Pesan Sekarang) */
+.cta-banner-two-col {
+    display: flex;
+    max-width: 1400px;
+    margin: 4rem auto;
+    gap: 2rem;
+    padding: 0 5rem;
+}
+
+.cta-left-content, .cta-right-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 20px;
+    background-color: #381a1d;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cta-image-top-left, .cta-image-bottom-right {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 250px;
+}
+
+.cta-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Placeholder Gambar Tulips (Ganti dengan URL/path Anda) */
+.cta-image-tulip-top { background-image: url('https://i.ibb.co/8Y4yDk1/tulip-top.jpg'); }
+.cta-image-tulip-bottom { background-image: url('https://i.ibb.co/v3Z9x5M/tulip-bottom.jpg'); }
+
+.cta-bottom-right-text, .cta-top-left-text {
+    padding: 1rem;
+}
+
+.cta-small-title-pink {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pink-primary);
+    line-height: 1.1;
+}
+
+.cta-small-title-white {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.cta-small-description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+/* 17. Bagian Hubungi Kami (Formulir & Info Kontak) */
+.contact-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 8rem 5rem;
+    background-color: var(--dark-bg);
+    gap: 4rem;
+}
+
+.contact-form-container {
+    flex: 1;
+    max-width: 600px;
+}
+
+.contact-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 0.5rem;
+}
+
+.contact-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pink-primary);
+    padding: 3rem;
+    border-radius: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: var(--dark-bg);
+    outline: none;
+    resize: vertical;
+}
+
+.contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: rgba(41, 18, 22, 0.7);
+}
+
+.contact-form textarea {
+    min-height: 100px;
+}
+
+.contact-form button {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    padding: 1rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #4a2128;
+}
+
+.contact-info-container {
+    flex: 1;
+    max-width: 450px;
+}
+
+.info-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--pink-primary);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.info-card p {
+    color: var(--dark-bg);
+    font-weight: 600;
+}
+
+/* 18. Footer */
+.main-footer {
+    padding: 1rem 5rem;
+    background-color: var(--dark-bg);
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-footer p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* Media Queries untuk Responsif */
+@media (max-width: 1000px) {
+    .featured-products-section, .gallery-banner-section, .contact-section {
+        padding: 5rem 2rem;
+    }
+    
+    .section-title {
+        font-size: 3rem;
+    }
+
+    .product-cards-container {
+        flex-direction: column;
+    }
+    
+    .product-card {
+        max-width: 100%;
+    }
+
+    .gallery-banner-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gallery-text-content {
+        flex: none;
+        max-width: 100%;
+        margin-right: 0;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .gallery-title-white {
+        font-size: 3rem;
+    }
+
+    .gallery-grid {
+        max-width: 100%;
+    }
+
+    .cta-banner-two-col {
+        flex-direction: column;
+        padding: 0 2rem;
+    }
+    
+    .cta-left-content, .cta-right-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-image-top-left, .cta-image-bottom-right {
+        min-height: 200px;
+    }
+    
+    .contact-section {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    
+    .contact-form-container, .contact-info-container {
+        max-width: 100%;
+    }
+}
+
+/* --- Gaya Modal Pop-up --- */
+.modal {
+    display: none; /* Awalnya tersembunyi */
+    position: fixed; /* Tetap di viewport */
+    z-index: 2000; /* Lebih tinggi dari navbar agar muncul di atas segalanya */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Mengaktifkan scroll jika konten modal terlalu panjang */
+    background-color: rgba(0, 0, 0, 0.7); /* Latar belakang gelap transparan */
+    animation: fadeInModal 0.3s forwards; /* Animasi fade in */
+}
+
+.modal-content {
+    background-color: #4A2B35; /* Warna marun serasi dengan tema */
+    margin: 8% auto; /* Posisi di tengah, sedikit ke atas */
+    padding: 30px;
+    border-radius: 10px;
+    width: 80%; /* Lebar modal */
+    max-width: 700px; /* Batasan lebar maksimal */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: slideInTop 0.4s forwards; /* Animasi slide dari atas */
+    color: #F5E9EC; /* Teks putih pudar */
+}
+
+.modal-content h2 {
+    color: #FFB3C1; /* Pink terang untuk judul modal */
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: left; /* Sesuaikan agar judul di modal tidak center */
+}
+
+.modal-content p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.close-button {
+    color: #FFB3C1;
+    float: right;
+    font-size: 2.5em;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #AD3461; /* Warna pink gelap saat dihover */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Tombol CTA di dalam Modal */
+.modal-cta-button {
+    display: inline-block;
+    background-color: #AD3461; /* Pink gelap */
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.modal-cta-button:hover {
+    background-color: #902C50;
+}
+
+/* --- Animasi Keyframes --- */
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInTop {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- Responsif untuk Modal --- */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 90%;
+        margin: 5% auto; /* Lebih ke atas di layar kecil */
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+    .close-button {
+        font-size: 2em;
+    }
+}
+
+/* ================================================= */
+/* CSS TAMBAHAN UNTUK INTERAKSI (Modal, FAQ, Tabs) */
+/* ================================================= */
+
+/* --- Modal Pop-up (Cerita Kami) --- */
+.modal {
+    display: none; /* JS akan mengubah ini menjadi 'block' */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeInModal 0.3s forwards;
+}
+
+.modal-content {
+    background-color: #4A2B35;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 700px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: slideInTop 0.4s forwards;
+    color: #F5E9EC;
+}
+/* Styling lain untuk h2, p, dan modal-cta-button di dalam modal */
+
+.close-button {
+    color: #FFB3C1;
+    float: right;
+    font-size: 2.5em;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover {
+    color: #AD3461;
+}
+
+/* --- FAQ Section --- */
+
+.faq-item {
+    background-color: #4A2B35;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #F5E9EC;
+    transition: all 0.3s ease;
+}
+
+.faq-question {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.faq-toggle {
+    font-size: 1.5em;
+    color: #FFB3C1;
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    max-height: 0;
+    padding: 0 20px;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+/* Kelas aktif yang diubah oleh JS */
+.faq-answer.active {
+    max-height: 200px; /* Nilai yang cukup besar untuk menampung teks */
+    padding: 10px 20px 20px 20px;
+}
+
+.faq-answer p {
+    margin-top: 0;
+    color: #E0D3D9;
+}
+
+
+/* --- Why Us Tabs --- */
+.tabs-list {
+    display: flex;
+    flex-direction: column; /* Tombol vertikal di desktop */
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tab-item {
+    background: none;
+    border: 2px solid #FFB3C1;
+    color: #FFB3C1;
+    padding: 12px 20px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tab-item:hover {
+    background-color: #311A24; /* Background marun gelap */
+}
+
+.tab-item.active {
+    background-color: #FFB3C1;
+    color: #311A24; /* Teks marun gelap */
+    border-color: #FFB3C1;
+}
+
+.why-us-tab-right {
+    position: relative;
+    /* ... styling layout flex/grid ... */
+}
+
+.tab-content {
+    display: none; /* JS mengubah ini */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.tab-content.active {
+    display: flex; /* Atau block/grid, sesuaikan layout */
+    opacity: 1;
+}
+
+.basket-flower-placeholder img {
+    width: 100%;             /* Gambar mengisi 100% lebar container div */
+    height: 100%;            /* Gambar mengisi 100% tinggi container div */
+    
+    /* PENTING: Property yang membuat gambar pas tanpa gepeng */
+    object-fit: cover; 
+    
+    display: block;          /* Menghilangkan margin bawah default */
+}
+/* Pastikan .basket-flower-placeholder memiliki tinggi dan lebar yang terdefinisi */
+.basket-flower-placeholder {
+    width: 100%; 
+    height: 400px; /* Tetapkan tinggi yang jelas */
+    overflow: hidden; /* Penting untuk menyembunyikan bagian gambar yang terpotong */
+    border-radius: 15px; 
+}
+/* Tambahkan juga styling untuk .tab-image-wrapper dan .tab-text-content */
+/* agar konten tab terlihat rapi saat aktif */
+
+/* --- Styling untuk CTA Section --- */
+.cta-section {
+    background-color: #311A24; /* Background marun gelap */
+    padding: 80px 0;
+    display: flex;
+    flex-direction: column; /* Default stack vertikal */
+    align-items: center;
+    gap: 40px; /* Jarak antara teks dan gambar */
+    text-align: center; /* Teks di tengah */
+}
+
+/* Untuk layout dua kolom di desktop */
+@media (min-width: 992px) {
+    .cta-section {
+        flex-direction: row; /* Menjadi horizontal di desktop */
+        justify-content: center;
+        text-align: left; /* Teks ke kiri */
+        padding: 100px 0;
+    }
+    .cta-text-content {
+        max-width: 500px;
+        margin-right: 50px; /* Jarak dari gambar */
+    }
+}
+
+
+/* --- Styling untuk Wrapper Gambar --- */
+.cta-image-wrapper {
+    width: 90%; /* Lebar di mobile */
+    max-width: 500px; /* Maksimal lebar gambar */
+    position: relative;
+    overflow: hidden; /* Penting untuk menyembunyikan bagian gambar yang meluap */
+    border-radius: 15px; /* Jika ingin sudut membulat */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Sedikit bayangan */
+}
+
+/* --- Styling untuk Placeholder Bunga dan Gambarnya --- */
+.flower-placeholder {
+    width: 100%;
+    /* Ini penting: Atur rasio aspek jika gambar memiliki rasio tertentu. */
+    /* Contoh: Jika gambar Anda 16:9, maka padding-bottom: (9/16)*100% = 56.25%; */
+    /* Jika gambar Anda lebih kotak atau ingin tinggi spesifik: */
+    height: 350px; /* Contoh tinggi tetap */
+    /* Atau jika ingin responsif dengan rasio: */
+    /* padding-bottom: 75%;  Misal 4:3 rasio (3/4 * 100%) */
+    position: relative; /* Penting untuk img di dalamnya */
+    background-color: #f0f0f0; /* Warna latar belakang sementara jika gambar gagal load */
+    border-radius: 15px; /* Agar sesuai dengan wrapper */
+}
+
+.flower-placeholder img {
+    width: 100%;             /* Gambar mengisi 100% lebar placeholder */
+    height: 100%;            /* Gambar mengisi 100% tinggi placeholder */
+    object-fit: cover;       /* PENTING: Memastikan gambar mengisi area tanpa gepeng, dan memotong bagian yang berlebih */
+    object-position: center; /* Fokus pada bagian tengah gambar */
+    display: block;          /* Menghilangkan margin bawah default pada img */
+    border-radius: 15px; /* Agar gambar mengikuti border radius wrapper */
+}
+
+
+/* --- Styling untuk Teks CTA --- */
+.cta-title-pink {
+    color: #FFB3C1; /* Pink */
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.cta-title-white {
+    color: #F5E9EC; /* Putih */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cta-description {
+    color: #E0D3D9; /* Abu-abu terang */
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 450px; /* Batasi lebar paragraf */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 992px) {
+    .cta-description {
+        margin-left: 0; /* Kembalikan margin kiri ke 0 di desktop */
+        margin-right: 0;
+    }
+}
+
+
+/* --- Styling untuk Tombol CTA --- */
+.cta-gift-button {
+    background-color: #FFB3C1; /* Pink */
+    color: #311A24; /* Marun gelap */
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: inline-flex; /* Untuk menempatkan ikon panah */
+    align-items: center;
+    gap: 8px; /* Jarak antara teks dan panah */
+}
+
+.cta-gift-button:hover {
+    background-color: #AD3461; /* Pink gelap saat hover */
+    color: #F5E9EC;
+}
+
+.arrow-icon {
+    font-size: 1.2em;
+    line-height: 1; /* Penting agar panah sejajar */
+}

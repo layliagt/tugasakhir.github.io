@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKoleksi Bunga</title>
+    <style>
+        /* --- Gaya Umum Koleksi --- */
+
+/* Bagian Koleksi */
+.collection-section {
+    padding: 60px 20px;
+    background-color: #311A24; /* Background marun gelap */
+    color: #F5E9EC; /* Teks Putih Pudar */
+}
+
+.collection-section h2 {
+    text-align: center;
+    color: #FFB3C1; /* Pink Terang */
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+/* Container untuk Card */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Gaya Card Produk --- */
+
+.product-card {
+    background-color: #4A2B35; /* Warna marun sedikit lebih terang dari background */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Efek melayang saat dihover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px; /* Tinggi gambar yang konsisten */
+    object-fit: cover; /* Memastikan gambar menutupi area tanpa terdistorsi */
+}
+
+.product-details {
+    padding: 20px;
+}
+
+.product-details h3 {
+    color: #FFB3C1; /* Pink Terang */
+    margin-top: 0;
+    font-size: 1.4em;
+}
+
+.product-details .price {
+    font-weight: bold;
+    color: #F5D0D9;
+    margin: 10px 0;
+}
+
+/* Gaya Tombol CTA di Card */
+.btn-card-cta {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background-color: #AD3461; /* Warna tombol seperti di halaman hero */
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-card-cta:hover {
+    background-color: #902C50;
+}
+
+/* ================================================= */
+/* CSS Koleksi Final (Gabungan Gaya, Animasi, Responsif) */
+/* ================================================= */
+
+/* --- Keyframes untuk Animasi --- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Gaya Dasar dan Reset --- */
+
+.collection-section {
+    padding: 60px 20px;
+    background-color: #311A24; 
+    color: #F5E9EC; 
+    min-height: 100vh;
+    overflow-x: hidden; 
+}
+
+/* --- Judul dan Teks --- */
+
+.collection-section h2 {
+    text-align: center;
+    color: #FFB3C1; 
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    font-weight: 700;
+    animation: slideInUp 1s ease-out forwards; 
+}
+
+.collection-section h3 {
+    text-align: center;
+    color: #FFB3C1; 
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+/* --- Grid Koleksi (Inti Responsif) --- */
+
+.collection-grid {
+    display: grid;
+    /* Membuat kolom responsif: minimal 300px, selebihnya 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Gaya Card Produk --- */
+
+.product-card {
+    background-color: #4A2B35; 
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    opacity: 0; 
+    animation: fadeIn 0.8s ease-out forwards;
+    /* Delay animasi (membutuhkan JS untuk memicu saat scroll) */
+}
+
+/* Delay Animasi Card */
+.collection-grid .product-card:nth-child(1) { animation-delay: 0.2s; }
+.collection-grid .product-card:nth-child(2) { animation-delay: 0.4s; }
+.collection-grid .product-card:nth-child(3) { animation-delay: 0.6s; }
+.collection-grid .product-card:nth-child(4) { animation-delay: 0.8s; }
+.collection-grid .product-card:nth-child(5) { animation-delay: 1.0s; }
+.collection-grid .product-card:nth-child(6) { animation-delay: 1.2s; }
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease; 
+}
+
+.product-card img:hover {
+    transform: scale(1.05); 
+}
+
+
+.product-details {
+    padding: 20px;
+}
+
+.product-details h3 {
+    color: #FFB3C1;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    text-align: left;
+}
+
+.product-details p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+    font-size: 0.95em;
+    color: #E0D3D9;
+}
+
+.product-details .price {
+    font-weight: bold;
+    color: #F5D0D9;
+    margin: 10px 0 20px 0;
+    font-size: 1.1em;
+}
+
+/* Gaya Tombol CTA di Card */
+.btn-card-cta {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    background-color: #AD3461;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.btn-card-cta:hover {
+    background-color: #902C50;
+    transform: translateY(-2px);
+}
+
+/* ==================================== */
+/* MEDIA QUERIES (Membuat Responsif) */
+/* ==================================== */
+
+/* Tablet (Layar antara 768px dan 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .collection-grid {
+        /* Memastikan ada jarak yang baik, mungkin hanya 2 kolom di tablet */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 25px;
+    }
+    .collection-section h2 {
+        font-size: 2.2em;
+    }
+}
+
+
+/* Ponsel (Layar Maksimal 767px) */
+@media (max-width: 767px) {
+    .collection-section {
+        padding: 40px 15px; /* Padding lebih kecil di ponsel */
+    }
+    
+    .collection-grid {
+        /* Hanya satu kolom penuh di layar ponsel */
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    .collection-section h2 {
+        font-size: 1.8em; /* Judul lebih kecil */
+        margin-bottom: 30px;
+    }
+
+    .collection-section h3 {
+        font-size: 1.4em; /* Sub-judul lebih kecil */
+        margin-top: 30px;
+    }
+
+    .product-card img {
+        height: 200px; /* Tinggi gambar sedikit dikurangi */
+    }
+
+    .product-details {
+        padding: 15px;
+    }
+    
+    .btn-card-cta {
+        padding: 10px; /* Tombol CTA lebih kecil */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <section class="collection-section">
+    <h2>Pilihan Bunga Segar Terbaik Kami</h2>
+    
+    <h3 style="color: #FFB3C1; text-align: center; margin-bottom: 20px;">🌹 Buket Pilihan (Hand Bouquet)</h3>
+    
+    <div class="collection-grid">
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OIP.v0FAql8MAmo0cfXimAQWewHaJ4?w=152&h=203&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+            <div class="product-details">
+                <h3>The Classic Red</h3>
+                <p>Buket abadi mawar merah premium, simbol cinta dan gairah. Ideal untuk hari spesial.</p>
+                <p class="price">Mulai: Rp 450.000</p>
+                <a href="https://wa.me/6281331453487?text=Halo,%20saya%20mau%20pesan%20Grand%20Opening%20Board%20(Rp%20750k)" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OIP.vFWzoDlKjxok3rWNIZEA8wHaHa?w=211&h=211&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+            <div class="product-details">
+                <h3>Sunny Delight</h3>
+                <p>Bunga Matahari cerah yang menawan, sempurna untuk menyebar kegembiraan dan energi positif.</p>
+                <p class="price">Mulai: Rp 320.000</p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20Sunny%20Delight" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="data:image/webp;base64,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" alt="Soft Pink Mixed Bouquet">
+            <div class="product-details">
+                <h3>Soft Romance</h3>
+                <p>Kombinasi mawar pink, baby's breath, dan eustoma. Tampilan romantis nan elegan.</p>
+                <p class="price">Mulai: Rp 420.000</p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20Soft%20Romance" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+    </div>
+    
+    <h3 style="color: #FFB3C1; text-align: center; margin-top: 50px; margin-bottom: 20px;">📦 Flower Box & Papan Ucapan</h3>
+
+    <div class="collection-grid">
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OIP.JHy2B90n4fq3xPFgCZb0CQHaHa?w=201&h=201&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+            <div class="product-details">
+                <h3>White Elegance Box</h3>
+                <p>Rangkaian bunga lily dan tulip putih eksklusif dalam kotak premium. Pilihan Simpati/Formal.</p>
+                <p class="price">Mulai: Rp 550.000</p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20White%20Elegance%20Box" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OIP.TREImYqyg4FPHPjM8alpYAHaJQ?w=160&h=200&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3n" alt="Grand Opening Flower Board">
+            <div class="product-details">
+                <h3>Grand Opening Board</h3>
+                <p>Bunga papan ucapan selamat berukuran besar untuk peresmian atau pembukaan toko baru.</p>
+                <p class="price">Mulai: Rp 750.000</p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20Grand%20Opening%20Board" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OIP.FgRNzxMOn06nW7Y9BPTldAHaHa?w=182&h=182&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Premium Orchid Plant">
+            <div class="product-details">
+                <h3>Royal Orchid Pot</h3>
+                <p>Tanaman Anggrek bulan dalam pot keramik, hadiah yang mewah dan tahan lama.</p>
+                <p class="price">Mulai: Rp 600.000</p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20Royal%20Orchid%20Pot" class="btn-card-cta" target="_blank">Pesan Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

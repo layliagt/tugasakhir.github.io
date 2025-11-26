@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Segar</title>
+    <link rel="stylesheet" href="style4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="mainNavbar">
+        <div class="logo">
+            <span class="icon">🌷</span>
+            <h1>Bunga</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="#">Rumah</a>
+            <a href="#">Katalog</a>
+            <a href="#">Tentang</a>
+            <a href="#">Kontak</a>
+        </nav>
+        <button class="cta-button" onclick="goToWhatsApp()">Pesan Sekarang</button>
+    </header>
+
+    <main class="hero-section" id="home">
+        <div class="hero-content">
+            <h2 class="hero-title-pink">Bunga Segar</h2>
+            <h1 class="hero-title-white">Untukmu</h1>
+            <p class="hero-description">
+                Kami membawa keindahan alam langsung ke depan pintumu. Bunga-bunga kami dipilih dengan cermat untuk kesegaran dan keindahan.
+            </p>
+            <a href="koleksi.html" class="collection-button">
+                Lihat Koleksi
+                <i class="fas fa-arrow-right"></i></a>
+            </a>
+        </div>
+    </main>
+
+    <section class="cta-section">
+        <div class="cta-text-content">
+            <h2 class="cta-title-pink">Keindahan Mekar Abadi</h2>
+            <h1 class="cta-title-white">Pesan Hari Ini</h1>
+            <p class="cta-description">
+                Setiap tangkai adalah janji kebahagiaan. Buat momen spesial jadi lebih berkesan dengan rangkaian bunga kami yang memukau.
+            </p>
+            <a href="pesan-hadiah.html" class="cta-gift-button">
+                Pesan Hadiah
+                <span class="arrow-icon">↗</span>
+            </a>
+        </div>
+        <div class="cta-image-wrapper">
+            <div class="flower-placeholder">
+                <img src="data:image/webp;base64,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" alt="">
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us-section">
+        <div class="why-us-header">
+            <h1 class="why-us-title">Mengapa Kami?</h1>
+            <p class="why-us-tagline">
+                Kami bukan sekadar toko bunga biasa. Kami adalah seniman yang merangkai emosi 
+                menjadi keindahan yang bisa kamu berikan.
+            </p>
+        </div>
+
+        <div class="why-us-cards">
+            <div class="card">
+                <div class="icon-box">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9"></rect>
+                        <rect x="14" y="3" width="7" height="9"></rect>
+                        <rect x="3" y="15" width="7" height="6"></rect>
+                        <rect x="14" y="15" width="7" height="6"></rect>
+                    </svg>
+                </div>
+                <h3>Kualitas Terbaik</h3>
+                <p>Hanya bunga pilihan yang paling segar dan tahan lama yang kami gunakan.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <h3>Desain Unik</h3>
+                <p>Setiap rangkaian adalah karya seni yang dibuat khusus untukmu.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <h3>Pengiriman Cepat</h3>
+                <p>Bunga impianmu tiba tepat waktu, tanpa cela.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-header">
+            <h1 class="stats-title">Angka Bicara</h1>
+            <p class="stats-tagline">
+                Kami bangga dengan pencapaian kami dalam menyebarkan 
+                kebahagiaan melalui bunga.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            
+            <div class="stat-card">
+                <div class="stat-number">10000</div>
+                <div class="stat-label">Pesanan</div>
+                <p class="stat-description">Terpenuhi dengan senyum pelanggan setia kami.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">500</div>
+                <div class="stat-label">Desainer</div>
+                <p class="stat-description">Berpengalaman merangkai keindahan.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">99</div>
+                <div class="stat-label">Kepuasan</div>
+                <p class="stat-description">Pelanggan yang kembali lagi dan lagi.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Jam</div>
+                <p class="stat-description">Siap melayani kebutuhan bungamu kapan saja.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">100</div>
+                <div class="stat-label">Varietas</div>
+                <p class="stat-description">Bunga eksotis dan lokal tersedia.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Tahun</div>
+                <p class="stat-description">Melayani kota ini dengan cinta.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-content">
+            <p class="tagline-pink">[ Cerita Kami ]</p>
+            <h1 class="about-title">Lebih dari Sekadar Bunga</h1>
+            <button class="cta-button" id="openStoryModal">
+    Baca Selengkapnya 
+    <i class="fas fa-arrow-right"></i>
+</button>
+            </a>
+        </div>
+        <div class="about-image-wrapper">
+            <div class="flower-art-placeholder">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.p1ewFVykLWnEaPiNTyvkqgAAAA?pid=ImgDet&w=189&h=189&c=7&dpr=1,5&o=7&rm=3" alt="">
+            </div>
+        </div>
+
+    </section>
+<div id="storyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h2>Cerita Kami: Lebih dari Sekadar Bunga</h2>
+        
+        <p>Bunga bukan sekadar tanaman, ia adalah bahasa universal yang mampu menyampaikan ribuan emosi. Di Bunga, kami percaya setiap tangkai adalah sebuah janji kebahagiaan, setiap kelopak adalah bisikan cinta, dan setiap karangan adalah perayaan kehidupan.</p>
+        
+        <p>Didirikan pada tahun [Tahun Didirikan] oleh [Nama Pendiri/Tim], Bunga berawal dari sebuah mimpi kecil untuk menyebarkan keindahan melalui setiap rangkaian. Dengan dedikasi pada kualitas premium, desain yang orisinal, dan pelayanan hati ke hati, kami tumbuh menjadi pilihan utama bagi mereka yang ingin memberikan lebih dari sekadar hadiah.</p>
+        
+        <p>Filosofi kami sederhana: **"Setiap Momen Berharga, Setiap Bunga Punya Cerita."** Kami memilih setiap bunga dengan cermat, merangkainya dengan penuh cinta, dan mengantarkannya dengan senyuman. Dari perayaan suka cita hingga momen duka, Bunga hadir untuk melengkapi setiap babak dalam kisah hidup Anda.</p>
+        
+        <p>Bergabunglah dengan keluarga Bunga, dan biarkan kami menjadi bagian dari cerita indah Anda.</p>
+        
+        <a href="koleksi.html" class="modal-cta-button">Lihat Koleksi Kami</a>
+    </div>
+</div>
+
+    <section class="faq-section">
+        <div class="faq-image-wrapper">
+            <div class="faq-flower-placeholder">
+                <img src="https://th.bing.com/th/id/OIP.SKmFf0f9EoYpUHW7RqWRywHaGo?w=189&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+            </div>
+        </div>
+        <div class="faq-list-container">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <h3>Bagaimana cara memesan?</h3>
+                    <span class="faq-toggle">×</span>
+                </div>
+                <div class="faq-answer active">
+                    <p>Pilih bunga favorit Anda, tambahkan ke keranjang, dan ikuti proses checkout. Mudah seperti memetik bunga!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Apakah Anda melayani pengiriman luar kota?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Ya, kami melayani pengiriman ke berbagai kota. Silakan cek area pengiriman saat checkout.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Bisakah saya meminta desain khusus?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tentu! Kami menerima pesanan desain kustom. Hubungi tim kami untuk konsultasi.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Bagaimana jika bunga rusak saat pengiriman?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Kami menjamin kesegaran dan kualitas. Jika terjadi kerusakan, kami akan menggantinya tanpa biaya tambahan (sesuai S&K).</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Berapa lama bunga bisa bertahan?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Dengan perawatan yang tepat, bunga kami bisa bertahan 5-7 hari, tergantung jenisnya.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Apakah ada biaya tambahan?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Harga yang tertera sudah final, namun ada biaya pengiriman yang akan dihitung saat checkout.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Bagaimana cara melacak pesanan saya?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Anda akan menerima email berisi nomor resi dan link pelacakan setelah pesanan dikirim.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Apakah Anda punya toko fisik?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Saat ini kami fokus pada layanan online, namun Anda bisa mengambil pesanan di studio kami dengan perjanjian.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <section class="blog-section">
+        <h1 class="blog-title">Kisah Bunga</h1>
+
+        <div class="blog-cards-container">
+            
+            <div class="blog-card">
+                <p class="blog-date">2023-10-26</p>
+                <div class="blog-image-wrapper">
+                    <div class="blog-image blog-image-1">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR02atU75C5iMvPwcuGEHIYPcHfZoXuxgAUE9CQv7jsOUHAUm76Qs0MSske6_ZXqISLq0Q&usqp=CAU">
+                    </div>
+                </div>
+                <h3 class="card-flower-title">Mawar Merah</h3>
+                <p class="card-flower-desc">Simbol cinta abadi, mawar merah kami selalu siap menyampaikan perasaan terdalam Anda.</p>
+                <a href="#" class="read-more-btn">Baca Lagi</a>
+            </div>
+
+            <div class="blog-card">
+                <p class="blog-date">2023-10-27</p>
+                <div class="blog-image-wrapper">
+                    <div class="blog-image blog-image-2">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFXiKJNBRi7tfpRfz1SiW1ZO7NQkl31XPlCg&s" alt="">
+                    </div>
+                </div>
+                <h3 class="card-flower-title">Lily Putih</h3>
+                <p class="card-flower-desc">Kemurnian dan keanggunan, lily putih kami membawa kedamaian dan keindahan yang menenangkan.</p>
+                <a href="#" class="read-more-btn">Baca Lagi</a>
+            </div>
+
+            <div class="blog-card">
+                <p class="blog-date">2023-10-28</p>
+                <div class="blog-image-wrapper">
+                    <div class="blog-image blog-image-3">
+                        <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                </div>
+                <h3 class="card-flower-title">Bunga Matahari</h3>
+                <p class="card-flower-desc">Ceria dan penuh semangat, bunga matahari kami menyebarkan kebahagiaan dan energi positif.</p>
+                <a href="#" class="read-more-btn">Baca Lagi</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="why-us-tab-section">
+    <div class="why-us-tab-left">
+        <h1 class="why-us-tab-title">Mengapa Kami Dipilih?</h1>
+
+        <div class="tabs-list">
+            <button class="tab-item" data-tab="kualitas">Kualitas Premium</button>
+            <button class="tab-item active" data-tab="kreativitas">Kreativitas Desain</button>
+            <button class="tab-item" data-tab="kecepatan">Kecepatan Pengiriman</button>
+            <button class="tab-item" data-tab="kepuasan">Kepuasan Pelanggan</button>
+        </div>
+    </div>
+
+    <div class="why-us-tab-right">
+        <div class="tab-content active" data-content="kreativitas">
+            <div class="tab-image-wrapper">
+                <div class="tab-image tab-image-kreativitas"></div>
+            </div>
+            <div class="tab-text-content">
+                <h3 class="tab-content-title">Kreativitas Tanpa Batas</h3>
+                <p class="tab-content-desc">
+                    Tim Florist kami bukan sekadar perangkai, mereka adalah **seniman emosi**. Kami menawarkan desain rangkaian bunga yang unik, artistik, dan personal, jauh melampaui buket standar. Setiap kreasi dibuat untuk mencerminkan cerita dan perasaan spesifik Anda, baik itu perayaan ulang tahun, ungkapan simpati, atau kejutan romantis. Kami selalu mengikuti tren desain terbaru sambil mempertahankan sentuhan klasik yang elegan.
+                </p>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="kualitas">
+            <div class="tab-image-wrapper">
+                <div class="tab-image tab-image-kualitas"></div>
+            </div>
+            <div class="tab-text-content">
+                <h3 class="tab-content-title">Jaminan Kualitas dan Kesegaran Premium</h3>
+                <p class="tab-content-desc">
+                    Kami sangat memegang teguh komitmen terhadap kualitas. Setiap tangkai bunga dipilih langsung dari **petani terbaik** dengan proses seleksi yang ketat. Bunga dipanen pada waktu optimal, dirawat menggunakan teknologi penyimpanan dingin, dan hanya digunakan yang paling segar. Hal ini memastikan rangkaian bunga yang Anda terima akan **tahan lebih lama** dan mempertahankan keindahannya. Kami menjamin bunga yang Anda kirim adalah yang terbaik di kelasnya.
+                </p>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="kecepatan">
+            <div class="tab-image-wrapper">
+                <div class="tab-image tab-image-kecepatan"></div>
+            </div>
+            <div class="tab-text-content">
+                <h3 class="tab-content-title">Pengiriman Cepat dan Tepat Waktu</h3>
+                <p class="tab-content-desc">
+                    Momen spesial tidak bisa menunggu. Kami memahami urgensi Anda, oleh karena itu kami menawarkan layanan **pengiriman *same-day*** yang cepat dan andal di area jangkauan kami. Dengan sistem logistik yang terorganisir dan kurir yang berpengalaman, kami memastikan bunga tiba dalam kondisi sempurna dan tepat pada jam yang Anda tentukan. Kecepatan kami didukung oleh jaminan keamanan pengiriman.
+                </p>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="kepuasan">
+            <div class="tab-image-wrapper">
+                <div class="tab-image tab-image-kepuasan"></div>
+            </div>
+            <div class="tab-text-content">
+                <h3 class="tab-content-title">Fokus Utama: Kepuasan Pelanggan</h3>
+                <p class="tab-content-desc">
+                    Kami membangun bisnis berdasarkan kepercayaan dan kepuasan berulang dari pelanggan kami. Tim layanan pelanggan kami siap 24/7 untuk membantu Anda mulai dari konsultasi desain, pemilihan bunga yang tepat, hingga pelacakan pengiriman. Kami menawarkan **garansi penggantian** jika ada masalah kualitas yang tidak sesuai dengan standar kami. Umpan balik Anda adalah prioritas kami untuk terus meningkatkan layanan.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="cta-banner-two-col">
+        <div class="cta-left-content">
+            <div class="cta-image-top-left">
+                <div class="cta-image cta-image-tulip-top"></div>
+            </div>
+            
+            <div class="cta-bottom-right-text">
+                <h1 class="cta-small-title-pink">Koleksi</h1>
+                <h1 class="cta-small-title-white">Rangkaian Spesial</h1>
+                <p class="cta-small-description">
+                    Temukan kreasi bunga yang memukau, cocok untuk setiap momen 
+                    istimewa Anda. Dari yang klasik hingga modern, kami punya semuanya.
+                </p>
+            </div>
+        </div>
+
+        <div class="cta-right-content">
+            <div class="cta-top-left-text">
+                <h1 class="cta-small-title-white">Pesan Sekarang</h1>
+                <p class="cta-small-description">
+                    Jangan lewatkan kesempatan untuk menghiasi hari Anda atau 
+                    orang terkasih dengan keindahan bunga kami.
+                </p>
+                <a href="https://wa.me/6281331453487?text=Saya%20tertarik%20dengan%20Royal%20Orchid%20Pot" class="collection-button" target="_blank">
+                    Beli
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+            
+            <div class="cta-image-bottom-right">
+                <div class="cta-image cta-image-tulip-bottom"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-form-container">
+            <h1 class="contact-title">Hubungi Kami</h1>
+            <p class="contact-subtitle">Punya pertanyaan atau pesanan khusus? Isi formulir ini!</p>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Nama Anda" required>
+                <input type="email" placeholder="Email Anda" required>
+                <input type="text" placeholder="Negara Anda" required>
+                <textarea placeholder="Pesan Anda" rows="6" required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </div>
+
+        <div class="contact-info-container">
+            <h2 class="info-title">Info Kontak Kami</h2>
+            
+            <div class="info-card">
+                <span class="info-icon">📧</span>
+                <p>layl@bungastore.com</p>
+            </div>
+            
+            <div class="info-card">
+                <span class="info-icon">📞</span>
+                <p>+62 812 3456 7890</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon">📍</span>
+                <p>Jl. Bunga Indah No. 1, Jakarta, Indonesia</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>Hak Cipta © 2024 Toko Bunga Bahagia. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    </body>
+</html>
